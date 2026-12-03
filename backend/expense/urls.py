@@ -11,4 +11,5 @@ urlpatterns = [
     path('delete_expense/<int:expense_id>/',delete_expense,name='delete_expense'),
     path('change_password/<int:user_id>/',change_password,name='change_password'),
     path('search_expense/<int:user_id>/',search_expense,name='search_expense'),
+    path("health/", views.health_check, name="health-check"),
 ]
