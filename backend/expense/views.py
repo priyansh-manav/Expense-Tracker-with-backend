@@ -8,8 +8,18 @@ from datetime import date
 from decimal import Decimal
 from django.views.decorators.http import require_GET
 from decimal import Decimal, InvalidOperation
+from django.http import JsonResponse
+from django.utils import timezone
 # Create your views here.
 
+
+
+def health_check(request):
+    return JsonResponse({
+        "success": True,
+        "message": "Server is healthy",
+        "timestamp": timezone.now().isoformat()
+    }, status=200)
 
 @csrf_exempt
 def signup(request):
